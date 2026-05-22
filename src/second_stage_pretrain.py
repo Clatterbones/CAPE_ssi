@@ -31,7 +31,7 @@ def setup_seed(seed=15):
 
 class MultiDiseasePretrainDataset(Dataset):
     """Dataset for second-stage pretraining using first N% of all diseases."""
-    
+
     def __init__(self, tokens_list: list, num_input: int, num_output: int):
         """
         Args:
@@ -41,7 +41,7 @@ class MultiDiseasePretrainDataset(Dataset):
         """
         self.samples = []
         total = num_input + num_output
-        
+
         for disease_name, tokens in tokens_list:
             # Create sliding window samples from each disease
             for i in range(len(tokens) - total + 1):
@@ -50,12 +50,12 @@ class MultiDiseasePretrainDataset(Dataset):
                     'input': tokens[i:i+num_input],
                     'target': tokens[i+num_input:i+total]
                 })
-        
+
         print(f"Created {len(self.samples)} training samples from {len(tokens_list)} diseases")
-    
+
     def __len__(self):
         return len(self.samples)
-    
+
     def __getitem__(self, idx):
         sample = self.samples[idx]
         return {
@@ -78,6 +78,7 @@ INDOMAIN_DISEASES = [
     "Mumps",            # 1924→2017, 93 years, 50,215 records
     "Diphtheria",       # 1888→1981, 93 years, 112,037 records
     "ScarletFever",     # 1888→1969, 81 years, 129,460 records
+    "COVID"             # 2019-2023, 4 years, 1050 records
 ]
 
 # OUT-OF-DOMAIN (held out for evaluation): 9 diseases
@@ -100,28 +101,28 @@ OUTDOMAIN_DISEASES = [
 ]
 
 
-def load_all_diseases_pretrain_data(data_path, token_size=4, pretrain_ratio=0.2, valid_ratio=0.05, 
+def load_all_diseases_pretrain_data(data_path, token_size=4, pretrain_ratio=0.2, valid_ratio=0.05,
                                      use_indomain_only=True):
     """Load the first pretrain_ratio of each disease's time series for second-stage pretraining.
-    
+
     Args:
         data_path: Path to tycho_US.pt
         token_size: Size of each token
         pretrain_ratio: Fraction of each disease's data to use (default 20%)
         valid_ratio: Fraction for validation (from pretrain portion)
         use_indomain_only: If True, only use INDOMAIN_DISEASES for pretraining (default True)
-    
+
     Returns:
         train_tokens_list: List of (disease_name, train_tokens) tuples
         valid_tokens_list: List of (disease_name, valid_tokens) tuples
         scalers: Dict of {disease_name: scaler}
     """
     data = torch.load(data_path, weights_only=False)
-    
+
     train_tokens_list = []
     valid_tokens_list = []
     scalers = {}
-    
+
     # Get disease names - filter to in-domain only if requested
     all_diseases = list(data.keys())
     if use_indomain_only:
@@ -132,49 +133,49 @@ def load_all_diseases_pretrain_data(data_path, token_size=4, pretrain_ratio=0.2,
     else:
         diseases = all_diseases
         print(f"[ALL DISEASES] Using all {len(diseases)} diseases: {diseases}")
-    
+
     for disease in diseases:
         disease_data = data[disease]
-        
+
         # Aggregate data across all locations (same as strategy_improved.py)
         total = {}
         for values in disease_data.values():
             for w, t in enumerate(values[0][1]):
                 total[t.item()] = total.get(t.item(), 0) + int(values[0][0][w].item())
-        
+
         values = np.array([total[k] for k in sorted(total)], dtype=np.float32)
-        
+
         if len(values) < token_size * 10:  # Skip diseases with too little data
             print(f"  Skipping {disease}: only {len(values)} time points")
             continue
-        
+
         # Normalize
         scaler = StandardScaler()
         values_norm = scaler.fit_transform(values.reshape(-1, 1)).flatten()
         scalers[disease] = scaler
-        
+
         # Tokenize
         num_tokens = len(values_norm) // token_size
         tokens = values_norm[:num_tokens * token_size].reshape(num_tokens, token_size)
-        
+
         # Take first pretrain_ratio of tokens
         pretrain_end = int(num_tokens * pretrain_ratio)
         pretrain_tokens = tokens[:pretrain_end]
-        
+
         if len(pretrain_tokens) < 10:  # Need at least 10 tokens
             print(f"  Skipping {disease}: only {len(pretrain_tokens)} pretrain tokens")
             continue
-        
+
         # Split pretrain portion into train/valid
         train_end = int(len(pretrain_tokens) * (1 - valid_ratio))
         train_tokens = pretrain_tokens[:train_end]
         valid_tokens = pretrain_tokens[train_end:]
-        
+
         train_tokens_list.append((disease, train_tokens))
         valid_tokens_list.append((disease, valid_tokens))
-        
+
         print(f"  {disease}: {num_tokens} total tokens, using {len(train_tokens)} train / {len(valid_tokens)} valid")
-    
+
     return train_tokens_list, valid_tokens_list, scalers
 
 
@@ -182,13 +183,13 @@ def load_pretrained_cape(pretrain_path, device):
     """Load pretrained CAPE model from checkpoint."""
     checkpoint = torch.load(pretrain_path, map_location=device, weights_only=False)
     config_path = os.path.join(os.path.dirname(pretrain_path), 'model_config.json')
-    
+
     if os.path.exists(config_path):
         with open(config_path) as f:
             cfg = json.load(f)
     else:
         cfg = {}
-    
+
     model = CompartmentalCAPE(
         input_size=cfg.get('token_size', 4),
         hidden_size=cfg.get('hidden_dim', cfg.get('hidden_size', 512)),
@@ -197,14 +198,14 @@ def load_pretrained_cape(pretrain_path, device):
         num_embeddings=cfg.get('num_embeddings', 6),
         patch_encoder_type=cfg.get('patch_encoder_type', 'transformer')
     )
-    
+
     # Load state dict
     state = {k.replace('module.', ''): v for k, v in checkpoint['model_state_dict'].items()}
     model.load_state_dict(state, strict=False)
-    
+
     print(f"Loaded pretrained model from {pretrain_path}")
     print(f"  Config: {cfg}")
-    
+
     return model.to(device), cfg
 
 
@@ -214,41 +215,41 @@ def load_pretrained_cape(pretrain_path, device):
 
 class SecondStagePretrainer:
     """Trainer for second-stage pretraining on real-world data."""
-    
+
     def __init__(self, model, train_loader, valid_loader, lr, weight_decay, device, token_size=4):
         self.device = device
         self.token_size = token_size
         self.model = model.to(device)
         self.train_loader = train_loader
         self.valid_loader = valid_loader
-        
+
         # Optimizer with lower learning rate for continued pretraining
         self.optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
-        
+
         # Cosine annealing scheduler
         self.scheduler = torch.optim.lr_scheduler.CosineAnnealingWarmRestarts(
             self.optimizer, T_0=5, T_mult=2, eta_min=lr * 0.01
         )
-        
+
         # Loss function
         self.criterion = nn.HuberLoss(delta=1.0)
-    
+
     def train_epoch(self):
         """Train for one epoch."""
         self.model.train()
         total_loss = 0
         num_batches = 0
-        
+
         progress_bar = tqdm(self.train_loader, desc="Training", leave=False)
         for batch in progress_bar:
             input_tokens = batch['input'].to(self.device)
             label_tokens = batch['label'].to(self.device)
-            
+
             # Concatenate for shifted sequence training (next-token prediction)
             full_sequence = torch.cat([input_tokens, label_tokens], dim=1)
             input_seq = full_sequence[:, :-1, :]
             target_seq = full_sequence[:, 1:, :]
-            
+
             # Create compartment mask with only I and S active (real data only has I compartment)
             batch_size = input_seq.size(0)
             num_compartments = len(self.model.compartments)
@@ -258,51 +259,51 @@ class SecondStagePretrainer:
             S_idx = self.model.compartments.index('S') if 'S' in self.model.compartments else 0
             compartment_mask[:, I_idx] = True
             compartment_mask[:, S_idx] = True
-            
+
             # Forward pass
             predictions = self.model(input_seq, compartment_mask=compartment_mask, compute_R_t=False)
-            
+
             # Use I compartment prediction as output (real data only has I)
             pred_I = predictions['I']
-            
+
             # Compute loss
             loss = self.criterion(pred_I, target_seq)
-            
+
             if torch.isnan(loss) or torch.isinf(loss):
                 print(f"Warning: NaN/Inf loss, skipping batch")
                 continue
-            
+
             # Backward pass
             self.optimizer.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
             self.optimizer.step()
-            
+
             total_loss += loss.item()
             num_batches += 1
-            
+
             progress_bar.set_postfix({'loss': f'{loss.item():.6f}'})
-        
+
         self.scheduler.step()
-        
+
         return total_loss / num_batches if num_batches > 0 else 0
-    
+
     def evaluate(self):
         """Evaluate on validation set."""
         self.model.eval()
         total_loss = 0
         total_mae = 0
         num_batches = 0
-        
+
         with torch.no_grad():
             for batch in self.valid_loader:
                 input_tokens = batch['input'].to(self.device)
                 label_tokens = batch['label'].to(self.device)
-                
+
                 full_sequence = torch.cat([input_tokens, label_tokens], dim=1)
                 input_seq = full_sequence[:, :-1, :]
                 target_seq = full_sequence[:, 1:, :]
-                
+
                 # Create compartment mask with only I and S active
                 batch_size = input_seq.size(0)
                 num_compartments = len(self.model.compartments)
@@ -311,34 +312,34 @@ class SecondStagePretrainer:
                 S_idx = self.model.compartments.index('S') if 'S' in self.model.compartments else 0
                 compartment_mask[:, I_idx] = True
                 compartment_mask[:, S_idx] = True
-                
+
                 predictions = self.model(input_seq, compartment_mask=compartment_mask, compute_R_t=False)
                 pred_I = predictions['I']
-                
+
                 loss = self.criterion(pred_I, target_seq)
                 mae = torch.mean(torch.abs(pred_I - target_seq))
-                
+
                 total_loss += loss.item()
                 total_mae += mae.item()
                 num_batches += 1
-        
+
         return total_loss / num_batches, total_mae / num_batches
-    
+
     def save(self, save_dir, epoch=None, save_config=True, original_config=None):
         """Save model checkpoint."""
         os.makedirs(save_dir, exist_ok=True)
-        
+
         if epoch is not None:
             checkpoint_path = os.path.join(save_dir, f'checkpoint_epoch_{epoch}.pth')
         else:
             checkpoint_path = os.path.join(save_dir, 'checkpoint.pth')
-        
+
         torch.save({
             'model_state_dict': self.model.state_dict(),
             'optimizer_state_dict': self.optimizer.state_dict(),
             'epoch': epoch
         }, checkpoint_path)
-        
+
         if save_config and original_config:
             config_path = os.path.join(save_dir, 'model_config.json')
             with open(config_path, 'w') as f:
@@ -353,15 +354,15 @@ def main():
 Examples:
   # Basic usage with default settings
   python second_stage_pretrain.py --backbone_path checkpoints/pretraining/next_token_pretrain_v5/checkpoint.pth
-  
+
   # Custom training settings
   python second_stage_pretrain.py --backbone_path ... --epochs 100 --lr 5e-5 --pretrain_ratio 0.25
-  
+
   # Quick test
   python second_stage_pretrain.py --backbone_path ... --epochs 5 --quick
 """
     )
-    
+
     parser.add_argument('--backbone_path', type=str, required=True,
                         help='Path to first-stage pretrained checkpoint')
     parser.add_argument('--data_path', type=str, default='data/tycho_US.pt',
@@ -398,15 +399,15 @@ Examples:
                         help='Use only in-domain diseases for pretraining (default: True)')
     parser.add_argument('--use_all_diseases', action='store_true',
                         help='Use all diseases for pretraining (overrides --use_indomain_only)')
-    
+
     args = parser.parse_args()
-    
+
     if args.quick:
         args.epochs = 5
         args.save_every = 1
-    
+
     setup_seed(args.seed)
-    
+
     print("=" * 80)
     print("SECOND-STAGE PRETRAINING ON REAL-WORLD DATA")
     print("=" * 80)
@@ -418,10 +419,10 @@ Examples:
     print(f"Epochs: {args.epochs}")
     print(f"Batch size: {args.batch_size}")
     print("=" * 80)
-    
+
     # Create output directory
     os.makedirs(args.output_dir, exist_ok=True)
-    
+
     # Load data
     use_indomain = args.use_indomain_only and not args.use_all_diseases
     print(f"\nLoading data (in-domain only: {use_indomain})...")
@@ -432,7 +433,7 @@ Examples:
         valid_ratio=args.valid_ratio,
         use_indomain_only=use_indomain
     )
-    
+
     # Create datasets
     train_dataset = MultiDiseasePretrainDataset(
         train_tokens_list, args.num_input_tokens, args.num_output_tokens
@@ -440,18 +441,18 @@ Examples:
     valid_dataset = MultiDiseasePretrainDataset(
         valid_tokens_list, args.num_input_tokens, args.num_output_tokens
     )
-    
+
     train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True)
     valid_loader = DataLoader(valid_dataset, batch_size=args.batch_size, shuffle=False)
-    
+
     print(f"\nTrain samples: {len(train_dataset)}")
     print(f"Valid samples: {len(valid_dataset)}")
-    
+
     # Load pretrained model
     print("\nLoading pretrained model...")
     model, original_config = load_pretrained_cape(args.backbone_path, args.device)
     print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")
-    
+
     # Create trainer
     trainer = SecondStagePretrainer(
         model=model,
@@ -462,28 +463,28 @@ Examples:
         device=args.device,
         token_size=args.token_size
     )
-    
+
     # Training loop
     print("\nStarting second-stage pretraining...")
     best_loss = float('inf')
     train_losses = []
     valid_losses = []
     valid_maes = []
-    
+
     for epoch in range(args.epochs):
         start_time = time.time()
-        
+
         # Train
         train_loss = trainer.train_epoch()
         train_losses.append(train_loss)
-        
+
         # Evaluate
         valid_loss, valid_mae = trainer.evaluate()
         valid_losses.append(valid_loss)
         valid_maes.append(valid_mae)
-        
+
         elapsed = time.time() - start_time
-        
+
         # Log progress
         print(f"Epoch [{epoch+1}/{args.epochs}] "
               f"Train Loss: {train_loss:.6f} | "
@@ -491,23 +492,23 @@ Examples:
               f"Valid MAE: {valid_mae:.6f} | "
               f"LR: {trainer.optimizer.param_groups[0]['lr']:.2e} | "
               f"Time: {elapsed:.2f}s")
-        
+
         # Save best model
         if valid_loss < best_loss:
             best_loss = valid_loss
             trainer.save(args.output_dir, save_config=True, original_config=original_config)
-            print(f"  ✓ Best model saved (loss: {best_loss:.6f})")
-        
+            print(f"    Best model saved (loss: {best_loss:.6f})")  # I've, uh, removed this symbol from the string: ✓
+
         # Save periodic checkpoint
         if (epoch + 1) % args.save_every == 0:
             trainer.save(args.output_dir, epoch=epoch+1, save_config=False, original_config=original_config)
-    
+
     # Save final checkpoint
     trainer.save(args.output_dir, epoch=args.epochs, save_config=False, original_config=original_config)
-    
+
     # Plot training curves
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
-    
+
     axes[0].plot(range(1, len(train_losses)+1), train_losses, label='Train Loss')
     axes[0].plot(range(1, len(valid_losses)+1), valid_losses, label='Valid Loss')
     axes[0].set_xlabel('Epoch')
@@ -515,18 +516,18 @@ Examples:
     axes[0].set_title('Training and Validation Loss')
     axes[0].legend()
     axes[0].grid(True, alpha=0.3)
-    
+
     axes[1].plot(range(1, len(valid_maes)+1), valid_maes, label='Valid MAE', color='orange')
     axes[1].set_xlabel('Epoch')
     axes[1].set_ylabel('MAE')
     axes[1].set_title('Validation MAE')
     axes[1].legend()
     axes[1].grid(True, alpha=0.3)
-    
+
     plt.tight_layout()
     plt.savefig(os.path.join(args.output_dir, 'training_curves.png'), dpi=150)
     plt.close()
-    
+
     print("\n" + "=" * 80)
     print("SECOND-STAGE PRETRAINING COMPLETE")
     print("=" * 80)
