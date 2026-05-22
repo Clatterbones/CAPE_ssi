@@ -1,0 +1,3 @@
+Running main.
+Running main.
+--synthetic_min_weeks 210 --synthetic_max_weeks 210 --synthetic_group_ratio 1.0 --seasonal_forcing_ratio 0.5 --time_resolution daily --daily_ratio 1.0 --use_seasonal_forcing True --pretrain_path checkpoints/next_token_pretrain_v5_user --use_synthetic_data True --exp next_token_pretrain_v5 --use_compartmental True --Compute_R_t True --synthetic_num_train 100000 --synthetic_num_valid 5000 --synthetic_num_test 5000 --synthetic_streaming True --synthetic_use_groups True --epochs 159 --batch_size  64 --learning_rate 0.0001 --weight_decay 0.001 --mae_loss_weight  0 --hidden_size 512 --layers 4 --token_size 4 --patch_encoder_type transformer --eval_interval 100 --synthetic_seed 42 --device cuda

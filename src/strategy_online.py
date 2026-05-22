@@ -97,7 +97,7 @@ def compute_selected_metrics(preds: np.ndarray, targets: np.ndarray,
 # =============================================================================
 
 def load_data_raw(data_path: str, disease: str, token_size: int = 4):
-    """Load all data without splitting (for online evaluation)."""
+    """Load all data without splitting (online evaluation)."""
     data = torch.load(data_path, weights_only=False)[disease]
     total = {}
     for values in data.values():
@@ -249,8 +249,8 @@ def evaluate_fold(fold_idx, all_tokens, train_end, test_start, test_end, args):
         print(f"  [Fold {fold_idx}] Skipping: insufficient tokens")
         return {'fold': fold_idx, 'error': 'insufficient_tokens'}
 
-    # Validation: last 10% of training data
-    valid_start = int(train_end * 0.9)
+    # Validation: last 20% of training data
+    valid_start = int(train_end * 0.8)
 
     results = {
         'fold': fold_idx,

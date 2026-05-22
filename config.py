@@ -2,6 +2,7 @@ import argparse
 import torch
 import numpy as np
 import random
+import sys
 
 def str2bool(v):
     """Proper bool parser for argparse."""
@@ -388,7 +389,7 @@ def Config():
         type=int,
         help="Number of time steps per token for next-token-prediction",
     )
-    
+
     # Synthetic data generation parameters
     parser.add_argument(
         "--use_synthetic_data",
@@ -528,7 +529,7 @@ def Config():
         type=str,
         help="Model architecture to use: 'transformer' or 'tcn'",
     )
-    
+
     # Compartmental modeling parameters
     parser.add_argument(
         "--use_compartmental",
@@ -645,13 +646,13 @@ def Config():
         type=int,
         help="Number of MC dropout samples for uncertainty estimation in deep learning baselines",
     )
-    
+
     args = parser.parse_args()
-    
+
     # Parse compartments list if provided
     if args.compartments is not None:
         args.compartments = [c.strip() for c in args.compartments.split(',')]
-    
+
     # Parse loss weights if provided
     if args.loss_weights is not None:
         weights_dict = {}
@@ -661,7 +662,7 @@ def Config():
         args.loss_weights_dict = weights_dict
     else:
         args.loss_weights_dict = None
-    
+
     return args
 
 def setup_seed(seed):

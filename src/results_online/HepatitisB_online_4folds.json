@@ -1,0 +1,1789 @@
+{
+  "disease": "HepatitisB",
+  "num_folds": 4,
+  "base_train_rate": 0.3,
+  "total_tokens": 362,
+  "aggregated": {
+    "chronos2": {
+      "mae_mean": 0.12879028916358948,
+      "mae_std": 0.06342615223231904,
+      "outbreak_recall_mean": 58.407110072480194,
+      "outbreak_recall_std": 27.178330339906452,
+      "rising_phase_mae_mean": 0.1500773187726736,
+      "rising_phase_mae_std": 0.04627002652958074,
+      "alert_sensitivity_mean": 23.80853380853381,
+      "alert_sensitivity_std": 22.698252377839726,
+      "mse_mean": 0.04701566544827074,
+      "mse_std": 0.049601359703387686,
+      "peak_underestimate_rate_mean": 95.65217391304347,
+      "peak_underestimate_rate_std": 4.347826086956523,
+      "n": 4
+    },
+    "moirai": {
+      "mae_mean": 0.14958328008651733,
+      "mae_std": 0.07729921611745297,
+      "outbreak_recall_mean": 57.18875192118723,
+      "outbreak_recall_std": 23.052041466962784,
+      "rising_phase_mae_mean": 0.17017213441431522,
+      "rising_phase_mae_std": 0.06914799083357578,
+      "alert_sensitivity_mean": 33.84961884961885,
+      "alert_sensitivity_std": 23.86660053333837,
+      "mse_mean": 0.063370720599778,
+      "mse_std": 0.05903785724118981,
+      "peak_underestimate_rate_mean": 91.34963768115942,
+      "peak_underestimate_rate_std": 6.90354673669149,
+      "n": 4
+    },
+    "moment": {
+      "mae_mean": 0.1354594798758626,
+      "mae_std": 0.07105203319746314,
+      "outbreak_recall_mean": 48.147996506168795,
+      "outbreak_recall_std": 27.848171775354423,
+      "rising_phase_mae_mean": 0.1747553814202547,
+      "rising_phase_mae_std": 0.06350255239877979,
+      "alert_sensitivity_mean": 13.946638946638947,
+      "alert_sensitivity_std": 15.619086854018686,
+      "mse_mean": 0.04799548431765288,
+      "mse_std": 0.050335127265403956,
+      "peak_underestimate_rate_mean": 100.0,
+      "peak_underestimate_rate_std": 0.0,
+      "n": 4
+    },
+    "zeroshot": {
+      "adaptive_percentile": {
+        "mae_mean": 0.14669051859527826,
+        "mae_std": 0.07101575071996716,
+        "outbreak_recall_mean": 46.20981779166351,
+        "outbreak_recall_std": 14.776908035741755,
+        "rising_phase_mae_mean": 0.22884925082325935,
+        "rising_phase_mae_std": 0.06248779232347896,
+        "alert_sensitivity_mean": 15.8999108999109,
+        "alert_sensitivity_std": 5.466239231280294,
+        "mse_mean": 0.05718975549098104,
+        "mse_std": 0.058295756678927876,
+        "peak_underestimate_rate_mean": 96.73501317523058,
+        "peak_underestimate_rate_std": 1.8897952240026024,
+        "n": 4
+      },
+      "beyond_max_20": {
+        "mae_mean": 0.14434855245053768,
+        "mae_std": 0.07161628420191304,
+        "outbreak_recall_mean": 76.02876426717731,
+        "outbreak_recall_std": 14.246141810227012,
+        "rising_phase_mae_mean": 0.13613780215382576,
+        "rising_phase_mae_std": 0.045642494589850244,
+        "alert_sensitivity_mean": 53.316503316503315,
+        "alert_sensitivity_std": 15.901581764335658,
+        "mse_mean": 0.05971672316081822,
+        "mse_std": 0.06251741694846354,
+        "peak_underestimate_rate_mean": 88.08053359683794,
+        "peak_underestimate_rate_std": 6.365793243925866,
+        "n": 4
+      },
+      "biased_mean_50": {
+        "mae_mean": 0.14156660437583923,
+        "mae_std": 0.07145616769409703,
+        "outbreak_recall_mean": 47.94686500037793,
+        "outbreak_recall_std": 16.120331656835482,
+        "rising_phase_mae_mean": 0.2132214792072773,
+        "rising_phase_mae_std": 0.061023056327978636,
+        "alert_sensitivity_mean": 23.83080883080883,
+        "alert_sensitivity_std": 13.154551224254586,
+        "mse_mean": 0.05543942912481725,
+        "mse_std": 0.05765603736811081,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "max_plus_std": {
+        "mae_mean": 0.1417558128014207,
+        "mae_std": 0.07181608717327255,
+        "outbreak_recall_mean": 74.5316712439215,
+        "outbreak_recall_std": 14.53168001856218,
+        "rising_phase_mae_mean": 0.14736943878233433,
+        "rising_phase_mae_std": 0.047489433163683356,
+        "alert_sensitivity_mean": 50.53262053262053,
+        "alert_sensitivity_std": 17.208104171090497,
+        "mse_mean": 0.05828140117228031,
+        "mse_std": 0.06154404799106296,
+        "peak_underestimate_rate_mean": 90.25444664031622,
+        "peak_underestimate_rate_std": 3.4650867152783427,
+        "n": 4
+      },
+      "max_plus_std_100": {
+        "mae_mean": 0.14876446314156055,
+        "mae_std": 0.07242682825125359,
+        "outbreak_recall_mean": 78.1846932819337,
+        "outbreak_recall_std": 15.788660386770102,
+        "rising_phase_mae_mean": 0.12462356500327587,
+        "rising_phase_mae_std": 0.043595366072404385,
+        "alert_sensitivity_mean": 58.880308880308874,
+        "alert_sensitivity_std": 16.55648498222421,
+        "mse_mean": 0.06212554394733161,
+        "mse_std": 0.06397752278083191,
+        "peak_underestimate_rate_mean": 79.47546113306983,
+        "peak_underestimate_rate_std": 7.591301067266026,
+        "n": 4
+      },
+      "median_max_blend": {
+        "mae_mean": 0.14194911252707243,
+        "mae_std": 0.07164235977143568,
+        "outbreak_recall_mean": 48.81493717822738,
+        "outbreak_recall_std": 14.413819221095036,
+        "rising_phase_mae_mean": 0.21336648240685463,
+        "rising_phase_mae_std": 0.06157999605852098,
+        "alert_sensitivity_mean": 26.779526779526783,
+        "alert_sensitivity_std": 12.416978954575809,
+        "mse_mean": 0.05568236345425248,
+        "mse_std": 0.05788573376333226,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "optimistic_weighted": {
+        "mae_mean": 0.1436184011399746,
+        "mae_std": 0.07233202402089398,
+        "outbreak_recall_mean": 46.46097365348921,
+        "outbreak_recall_std": 15.63483908919915,
+        "rising_phase_mae_mean": 0.21906232833862305,
+        "rising_phase_mae_std": 0.06337937574463727,
+        "alert_sensitivity_mean": 26.173151173151176,
+        "alert_sensitivity_std": 14.057342192079428,
+        "mse_mean": 0.05635014141444117,
+        "mse_std": 0.05816804544920255,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "percentile_75": {
+        "mae_mean": 0.14562106877565384,
+        "mae_std": 0.07328412205321136,
+        "outbreak_recall_mean": 46.462758362938516,
+        "outbreak_recall_std": 15.568859467028386,
+        "rising_phase_mae_mean": 0.22204208374023438,
+        "rising_phase_mae_std": 0.06550749125299249,
+        "alert_sensitivity_mean": 26.84882684882685,
+        "alert_sensitivity_std": 15.144331488947378,
+        "mse_mean": 0.05749917100183666,
+        "mse_std": 0.05900922866119926,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "quantile_blend_60_80": {
+        "mae_mean": 0.14614426158368587,
+        "mae_std": 0.07261428614159311,
+        "outbreak_recall_mean": 45.1157226603509,
+        "outbreak_recall_std": 15.653993196925473,
+        "rising_phase_mae_mean": 0.22807681560516357,
+        "rising_phase_mae_std": 0.06592185426576803,
+        "alert_sensitivity_mean": 24.82179982179982,
+        "alert_sensitivity_std": 11.930747384719826,
+        "mse_mean": 0.05736541957594454,
+        "mse_std": 0.05841343536549927,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "residual_correction_20": {
+        "mae_mean": 0.1544757103547454,
+        "mae_std": 0.07173688643318567,
+        "outbreak_recall_mean": 36.141326941973844,
+        "outbreak_recall_std": 13.78318838766322,
+        "rising_phase_mae_mean": 0.25571341812610626,
+        "rising_phase_mae_std": 0.07080039947151892,
+        "alert_sensitivity_mean": 9.786654786654786,
+        "alert_sensitivity_std": 3.772818924595513,
+        "mse_mean": 0.05926784931216389,
+        "mse_std": 0.056986049838139916,
+        "peak_underestimate_rate_mean": 98.91304347826087,
+        "peak_underestimate_rate_std": 1.8826639212705163,
+        "n": 4
+      },
+      "residual_correction_30": {
+        "mae_mean": 0.1544757103547454,
+        "mae_std": 0.07173688643318567,
+        "outbreak_recall_mean": 36.141326941973844,
+        "outbreak_recall_std": 13.78318838766322,
+        "rising_phase_mae_mean": 0.25571341812610626,
+        "rising_phase_mae_std": 0.07080039947151892,
+        "alert_sensitivity_mean": 9.786654786654786,
+        "alert_sensitivity_std": 3.772818924595513,
+        "mse_mean": 0.05926784931216389,
+        "mse_std": 0.056986049838139916,
+        "peak_underestimate_rate_mean": 98.91304347826087,
+        "peak_underestimate_rate_std": 1.8826639212705163,
+        "n": 4
+      },
+      "residual_correction_40": {
+        "mae_mean": 0.1544757103547454,
+        "mae_std": 0.07173688643318567,
+        "outbreak_recall_mean": 36.141326941973844,
+        "outbreak_recall_std": 13.78318838766322,
+        "rising_phase_mae_mean": 0.25571341812610626,
+        "rising_phase_mae_std": 0.07080039947151892,
+        "alert_sensitivity_mean": 9.786654786654786,
+        "alert_sensitivity_std": 3.772818924595513,
+        "mse_mean": 0.05926784931216389,
+        "mse_std": 0.056986049838139916,
+        "peak_underestimate_rate_mean": 98.91304347826087,
+        "peak_underestimate_rate_std": 1.8826639212705163,
+        "n": 4
+      },
+      "robust_optimal": {
+        "mae_mean": 0.14370688050985336,
+        "mae_std": 0.07210451014598486,
+        "outbreak_recall_mean": 44.93406548413918,
+        "outbreak_recall_std": 15.609876441359646,
+        "rising_phase_mae_mean": 0.2201603688299656,
+        "rising_phase_mae_std": 0.06345912763401186,
+        "alert_sensitivity_mean": 22.475497475497477,
+        "alert_sensitivity_std": 14.147382974167517,
+        "mse_mean": 0.0562834357842803,
+        "mse_std": 0.05799707220643205,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "shrinkage_upper_50": {
+        "mae_mean": 0.1453254045918584,
+        "mae_std": 0.07186574790000357,
+        "outbreak_recall_mean": 44.26143998757003,
+        "outbreak_recall_std": 15.565385578260322,
+        "rising_phase_mae_mean": 0.22787120565772057,
+        "rising_phase_mae_std": 0.06472460534179243,
+        "alert_sensitivity_mean": 19.166419166419168,
+        "alert_sensitivity_std": 11.629260689032348,
+        "mse_mean": 0.056592431268654764,
+        "mse_std": 0.05764035819045384,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "trimmed_upper": {
+        "mae_mean": 0.14540844596922398,
+        "mae_std": 0.07240930747280934,
+        "outbreak_recall_mean": 44.88643998757003,
+        "outbreak_recall_std": 14.70548548044069,
+        "rising_phase_mae_mean": 0.22607266157865524,
+        "rising_phase_mae_std": 0.06527142020092762,
+        "alert_sensitivity_mean": 22.825462825462825,
+        "alert_sensitivity_std": 13.554677433040482,
+        "mse_mean": 0.0569012489868328,
+        "mse_std": 0.058086540274407066,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "upper_half_mean": {
+        "mae_mean": 0.1440513664856553,
+        "mae_std": 0.07256816574063096,
+        "outbreak_recall_mean": 46.431158507395,
+        "outbreak_recall_std": 15.848106199725521,
+        "rising_phase_mae_mean": 0.2195434756577015,
+        "rising_phase_mae_std": 0.06387313112825987,
+        "alert_sensitivity_mean": 26.173151173151176,
+        "alert_sensitivity_std": 14.057342192079428,
+        "mse_mean": 0.05661013419739902,
+        "mse_std": 0.058360990310470075,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      },
+      "variance_adaptive_blend": {
+        "mae_mean": 0.13574936147779226,
+        "mae_std": 0.07004924278105153,
+        "outbreak_recall_mean": 56.351418739029285,
+        "outbreak_recall_std": 14.414756670623232,
+        "rising_phase_mae_mean": 0.18920360878109932,
+        "rising_phase_mae_std": 0.058320693700152346,
+        "alert_sensitivity_mean": 34.00405900405901,
+        "alert_sensitivity_std": 17.545202343108432,
+        "mse_mean": 0.05321836960501969,
+        "mse_std": 0.056691643331630605,
+        "peak_underestimate_rate_mean": 97.77667984189723,
+        "peak_underestimate_rate_std": 2.224417823021823,
+        "n": 4
+      }
+    },
+    "zeroshot_valid": {
+      "adaptive_percentile": {
+        "mae_mean": 0.1108440663665533,
+        "mae_std": 0.038685052275032085,
+        "outbreak_recall_mean": 24.308957480194422,
+        "outbreak_recall_std": 16.80792212237694,
+        "rising_phase_mae_mean": 0.17066250927746296,
+        "rising_phase_mae_std": 0.054704410256658974,
+        "alert_sensitivity_mean": 5.12987012987013,
+        "alert_sensitivity_std": 5.196022584626572,
+        "mse_mean": 0.022151052253320813,
+        "mse_std": 0.0163531461775398,
+        "peak_underestimate_rate_mean": 98.80952380952381,
+        "peak_underestimate_rate_std": 2.061965247105811,
+        "n": 4
+      },
+      "beyond_max_20": {
+        "mae_mean": 0.10065204836428165,
+        "mae_std": 0.03867969199914646,
+        "outbreak_recall_mean": 77.04179264418845,
+        "outbreak_recall_std": 8.615989105371805,
+        "rising_phase_mae_mean": 0.09254355449229479,
+        "rising_phase_mae_std": 0.03777137264421703,
+        "alert_sensitivity_mean": 58.11188811188811,
+        "alert_sensitivity_std": 20.97501745729845,
+        "mse_mean": 0.022139070788398385,
+        "mse_std": 0.017107982385727326,
+        "peak_underestimate_rate_mean": 73.06547619047619,
+        "peak_underestimate_rate_std": 34.24915120106186,
+        "n": 4
+      },
+      "biased_mean_50": {
+        "mae_mean": 0.10206843167543411,
+        "mae_std": 0.04192723227004702,
+        "outbreak_recall_mean": 28.176547131539667,
+        "outbreak_recall_std": 14.663776761955656,
+        "rising_phase_mae_mean": 0.1528888614848256,
+        "rising_phase_mae_std": 0.06517044708071099,
+        "alert_sensitivity_mean": 6.338661338661339,
+        "alert_sensitivity_std": 3.6936128391607275,
+        "mse_mean": 0.020436076214537024,
+        "mse_std": 0.016506858649761168,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "max_plus_std": {
+        "mae_mean": 0.09745592810213566,
+        "mae_std": 0.04001577997513498,
+        "outbreak_recall_mean": 73.61624057560564,
+        "outbreak_recall_std": 9.567270811978037,
+        "rising_phase_mae_mean": 0.0986502654850483,
+        "rising_phase_mae_std": 0.04582415502430102,
+        "alert_sensitivity_mean": 50.45454545454545,
+        "alert_sensitivity_std": 19.121915804235922,
+        "mse_mean": 0.02122372784651816,
+        "mse_std": 0.016789503157144798,
+        "peak_underestimate_rate_mean": 83.7797619047619,
+        "peak_underestimate_rate_std": 16.056954461062222,
+        "n": 4
+      },
+      "max_plus_std_100": {
+        "mae_mean": 0.10673953592777252,
+        "mae_std": 0.03800722333885981,
+        "outbreak_recall_mean": 81.76571051322286,
+        "outbreak_recall_std": 11.136119486600066,
+        "rising_phase_mae_mean": 0.08769127260893583,
+        "rising_phase_mae_std": 0.027908034015159632,
+        "alert_sensitivity_mean": 64.31318681318682,
+        "alert_sensitivity_std": 21.401134167472247,
+        "mse_mean": 0.023923962377011776,
+        "mse_std": 0.01806899848635535,
+        "peak_underestimate_rate_mean": 69.12202380952381,
+        "peak_underestimate_rate_std": 32.58648267462663,
+        "n": 4
+      },
+      "median_max_blend": {
+        "mae_mean": 0.10205687023699284,
+        "mae_std": 0.0425395228250167,
+        "outbreak_recall_mean": 29.982012323472002,
+        "outbreak_recall_std": 15.37831397700372,
+        "rising_phase_mae_mean": 0.15269675850868225,
+        "rising_phase_mae_std": 0.06592958044399706,
+        "alert_sensitivity_mean": 6.338661338661339,
+        "alert_sensitivity_std": 3.6936128391607275,
+        "mse_mean": 0.020486917230300605,
+        "mse_std": 0.016689047432111175,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "optimistic_weighted": {
+        "mae_mean": 0.1044655330479145,
+        "mae_std": 0.043259468147900736,
+        "outbreak_recall_mean": 26.130209728653988,
+        "outbreak_recall_std": 12.862039608232248,
+        "rising_phase_mae_mean": 0.1584281250834465,
+        "rising_phase_mae_std": 0.06731573629508446,
+        "alert_sensitivity_mean": 8.124375624375624,
+        "alert_sensitivity_std": 0.7556627069800607,
+        "mse_mean": 0.021056127385236323,
+        "mse_std": 0.017213772542970983,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "percentile_75": {
+        "mae_mean": 0.1063949866220355,
+        "mae_std": 0.04483697355586119,
+        "outbreak_recall_mean": 25.313588350109075,
+        "outbreak_recall_std": 11.51039089861614,
+        "rising_phase_mae_mean": 0.16116979159414768,
+        "rising_phase_mae_std": 0.07014040351453175,
+        "alert_sensitivity_mean": 8.948551448551449,
+        "alert_sensitivity_std": 3.6973725740764856,
+        "mse_mean": 0.021762290503829718,
+        "mse_std": 0.018009477382226677,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "quantile_blend_60_80": {
+        "mae_mean": 0.10832713730633259,
+        "mae_std": 0.04378942960787965,
+        "outbreak_recall_mean": 21.91076007501244,
+        "outbreak_recall_std": 10.09225392041952,
+        "rising_phase_mae_mean": 0.1675786916166544,
+        "rising_phase_mae_std": 0.06846353818575872,
+        "alert_sensitivity_mean": 7.162837162837162,
+        "alert_sensitivity_std": 2.0434271788187353,
+        "mse_mean": 0.022016231785528362,
+        "mse_std": 0.0178627567152037,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "residual_correction_20": {
+        "mae_mean": 0.120127959176898,
+        "mae_std": 0.04367603154380978,
+        "outbreak_recall_mean": 12.896111600137777,
+        "outbreak_recall_std": 5.283178994094758,
+        "rising_phase_mae_mean": 0.19501338340342045,
+        "rising_phase_mae_std": 0.0686593181188719,
+        "alert_sensitivity_mean": 4.415584415584416,
+        "alert_sensitivity_std": 4.419402474590534,
+        "mse_mean": 0.025102679035626352,
+        "mse_std": 0.0186701446292841,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "residual_correction_30": {
+        "mae_mean": 0.120127959176898,
+        "mae_std": 0.04367603154380978,
+        "outbreak_recall_mean": 12.896111600137777,
+        "outbreak_recall_std": 5.283178994094758,
+        "rising_phase_mae_mean": 0.19501338340342045,
+        "rising_phase_mae_std": 0.0686593181188719,
+        "alert_sensitivity_mean": 4.415584415584416,
+        "alert_sensitivity_std": 4.419402474590534,
+        "mse_mean": 0.025102679035626352,
+        "mse_std": 0.0186701446292841,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "residual_correction_40": {
+        "mae_mean": 0.120127959176898,
+        "mae_std": 0.04367603154380978,
+        "outbreak_recall_mean": 12.896111600137777,
+        "outbreak_recall_std": 5.283178994094758,
+        "rising_phase_mae_mean": 0.19501338340342045,
+        "rising_phase_mae_std": 0.0686593181188719,
+        "alert_sensitivity_mean": 4.415584415584416,
+        "alert_sensitivity_std": 4.419402474590534,
+        "mse_mean": 0.025102679035626352,
+        "mse_std": 0.0186701446292841,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "robust_optimal": {
+        "mae_mean": 0.10474122688174248,
+        "mae_std": 0.04297913948548636,
+        "outbreak_recall_mean": 26.497856787477517,
+        "outbreak_recall_std": 13.17789962130821,
+        "rising_phase_mae_mean": 0.15947752073407173,
+        "rising_phase_mae_std": 0.06719878423058555,
+        "alert_sensitivity_mean": 6.338661338661339,
+        "alert_sensitivity_std": 3.6936128391607275,
+        "mse_mean": 0.021094555035233498,
+        "mse_std": 0.01713131267221571,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "shrinkage_upper_50": {
+        "mae_mean": 0.10731496848165989,
+        "mae_std": 0.042864242085631374,
+        "outbreak_recall_mean": 22.382458188219985,
+        "outbreak_recall_std": 10.503829979204552,
+        "rising_phase_mae_mean": 0.16682559624314308,
+        "rising_phase_mae_std": 0.06786267256416843,
+        "alert_sensitivity_mean": 5.377122877122877,
+        "alert_sensitivity_std": 3.716621904359078,
+        "mse_mean": 0.02165258361492306,
+        "mse_std": 0.01733604012548062,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "trimmed_upper": {
+        "mae_mean": 0.1071821628138423,
+        "mae_std": 0.04348305155526527,
+        "outbreak_recall_mean": 23.589450419074595,
+        "outbreak_recall_std": 11.557267747060829,
+        "rising_phase_mae_mean": 0.16534506157040596,
+        "rising_phase_mae_std": 0.06804390152748242,
+        "alert_sensitivity_mean": 5.377122877122877,
+        "alert_sensitivity_std": 3.716621904359078,
+        "mse_mean": 0.021692387876100838,
+        "mse_std": 0.0176038173321958,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "upper_half_mean": {
+        "mae_mean": 0.10482946876436472,
+        "mae_std": 0.04366153264035974,
+        "outbreak_recall_mean": 25.65851161544644,
+        "outbreak_recall_std": 12.455956160272216,
+        "rising_phase_mae_mean": 0.15882655140012503,
+        "rising_phase_mae_std": 0.0678263803531485,
+        "alert_sensitivity_mean": 8.124375624375624,
+        "alert_sensitivity_std": 0.7556627069800607,
+        "mse_mean": 0.021196023444645107,
+        "mse_std": 0.017418564947786656,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      },
+      "variance_adaptive_blend": {
+        "mae_mean": 0.10024613980203867,
+        "mae_std": 0.03447315707185596,
+        "outbreak_recall_mean": 37.57845688698381,
+        "outbreak_recall_std": 19.013917159467255,
+        "rising_phase_mae_mean": 0.13802818953990936,
+        "rising_phase_mae_std": 0.04546788107521346,
+        "alert_sensitivity_mean": 8.838661338661339,
+        "alert_sensitivity_std": 1.6553807534331453,
+        "mse_mean": 0.019482810283079743,
+        "mse_std": 0.014523512058193506,
+        "peak_underestimate_rate_mean": 100.0,
+        "peak_underestimate_rate_std": 0.0,
+        "n": 4
+      }
+    }
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "valid_size": 22,
+      "test_size": 63,
+      "moment": {
+        "mse": 0.004818865563720465,
+        "mae": 0.05452709272503853,
+        "outbreak_recall": 63.95348837209303,
+        "alert_sensitivity": 37.83783783783784,
+        "peak_underestimate_rate": 100.0,
+        "rising_phase_mae": 0.0953231081366539
+      },
+      "chronos2": {
+        "mse": 0.004969587083905935,
+        "mae": 0.05522841215133667,
+        "outbreak_recall": 76.74418604651163,
+        "alert_sensitivity": 51.35135135135135,
+        "peak_underestimate_rate": 91.30434782608695,
+        "rising_phase_mae": 0.08608164638280869
+      },
+      "moirai": {
+        "mse": 0.00624313997104764,
+        "mae": 0.055340394377708435,
+        "outbreak_recall": 74.4186046511628,
+        "alert_sensitivity": 70.27027027027027,
+        "peak_underestimate_rate": 86.95652173913044,
+        "rising_phase_mae": 0.09463445097208023
+      },
+      "zeroshot": {
+        "beyond_max_20": {
+          "mse": 0.005876212380826473,
+          "mae": 0.0625235065817833,
+          "outbreak_recall": 89.53488372093024,
+          "alert_sensitivity": 72.97297297297297,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.08906251192092896
+        },
+        "max_plus_std": {
+          "mse": 0.005264122039079666,
+          "mae": 0.058786142617464066,
+          "outbreak_recall": 86.04651162790698,
+          "alert_sensitivity": 72.97297297297297,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.09743276983499527
+        },
+        "max_plus_std_100": {
+          "mse": 0.0065874676220119,
+          "mae": 0.06597378104925156,
+          "outbreak_recall": 94.18604651162791,
+          "alert_sensitivity": 78.37837837837837,
+          "peak_underestimate_rate": 78.26086956521739,
+          "rising_phase_mae": 0.08117202669382095
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.00408338475972414,
+          "mae": 0.05103098228573799,
+          "outbreak_recall": 70.93023255813954,
+          "alert_sensitivity": 59.45945945945946,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.12551307678222656
+        },
+        "percentile_75": {
+          "mse": 0.0043775299564003944,
+          "mae": 0.05326525866985321,
+          "outbreak_recall": 67.44186046511628,
+          "alert_sensitivity": 51.35135135135135,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.13901035487651825
+        },
+        "median_max_blend": {
+          "mse": 0.004347443580627441,
+          "mae": 0.05256533995270729,
+          "outbreak_recall": 66.27906976744185,
+          "alert_sensitivity": 45.94594594594595,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.13827848434448242
+        },
+        "upper_half_mean": {
+          "mse": 0.0043828366324305534,
+          "mae": 0.052930641919374466,
+          "outbreak_recall": 67.44186046511628,
+          "alert_sensitivity": 48.64864864864865,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.14017339050769806
+        },
+        "biased_mean_50": {
+          "mse": 0.004325938411056995,
+          "mae": 0.05242108553647995,
+          "outbreak_recall": 65.11627906976744,
+          "alert_sensitivity": 45.94594594594595,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.139444038271904
+        },
+        "optimistic_weighted": {
+          "mse": 0.004374126438051462,
+          "mae": 0.05285434424877167,
+          "outbreak_recall": 66.27906976744185,
+          "alert_sensitivity": 48.64864864864865,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.1406148076057434
+        },
+        "robust_optimal": {
+          "mse": 0.004401339218020439,
+          "mae": 0.05308341234922409,
+          "outbreak_recall": 63.95348837209303,
+          "alert_sensitivity": 45.94594594594595,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.14153935015201569
+        },
+        "adaptive_percentile": {
+          "mse": 0.005074435379356146,
+          "mae": 0.05750684812664986,
+          "outbreak_recall": 62.7906976744186,
+          "alert_sensitivity": 21.62162162162162,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.1547713428735733
+        },
+        "trimmed_upper": {
+          "mse": 0.00451353145763278,
+          "mae": 0.053839363157749176,
+          "outbreak_recall": 63.95348837209303,
+          "alert_sensitivity": 43.24324324324324,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.1443025916814804
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.004550903104245663,
+          "mae": 0.05407804250717163,
+          "outbreak_recall": 66.27906976744185,
+          "alert_sensitivity": 43.24324324324324,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.14511391520500183
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.004588713403791189,
+          "mae": 0.054407667368650436,
+          "outbreak_recall": 63.95348837209303,
+          "alert_sensitivity": 37.83783783783784,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.14737391471862793
+        },
+        "residual_correction_20": {
+          "mse": 0.0056491573341190815,
+          "mae": 0.06094886735081673,
+          "outbreak_recall": 55.81395348837209,
+          "alert_sensitivity": 16.216216216216218,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.1651945561170578
+        },
+        "residual_correction_30": {
+          "mse": 0.0056491573341190815,
+          "mae": 0.06094886735081673,
+          "outbreak_recall": 55.81395348837209,
+          "alert_sensitivity": 16.216216216216218,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.1651945561170578
+        },
+        "residual_correction_40": {
+          "mse": 0.0056491573341190815,
+          "mae": 0.06094886735081673,
+          "outbreak_recall": 55.81395348837209,
+          "alert_sensitivity": 16.216216216216218,
+          "peak_underestimate_rate": 95.65217391304348,
+          "rising_phase_mae": 0.1651945561170578
+        }
+      },
+      "zeroshot_valid": {
+        "beyond_max_20": {
+          "mse": 0.009035891853272915,
+          "mae": 0.06668634712696075,
+          "outbreak_recall": 88.23529411764706,
+          "alert_sensitivity": 90.9090909090909,
+          "peak_underestimate_rate": 14.285714285714285,
+          "rising_phase_mae": 0.03191842511296272
+        },
+        "max_plus_std": {
+          "mse": 0.008023166097700596,
+          "mae": 0.05889972299337387,
+          "outbreak_recall": 88.23529411764706,
+          "alert_sensitivity": 81.81818181818183,
+          "peak_underestimate_rate": 57.14285714285714,
+          "rising_phase_mae": 0.024459607899188995
+        },
+        "max_plus_std_100": {
+          "mse": 0.010753224603831768,
+          "mae": 0.07924360781908035,
+          "outbreak_recall": 100.0,
+          "alert_sensitivity": 100.0,
+          "peak_underestimate_rate": 14.285714285714285,
+          "rising_phase_mae": 0.04562029615044594
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.008297363296151161,
+          "mae": 0.07918359339237213,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.06820173561573029
+        },
+        "percentile_75": {
+          "mse": 0.006804034113883972,
+          "mae": 0.0707268938422203,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.059743307530879974
+        },
+        "median_max_blend": {
+          "mse": 0.006020980421453714,
+          "mae": 0.06397014111280441,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.05183275043964386
+        },
+        "upper_half_mean": {
+          "mse": 0.00646593514829874,
+          "mae": 0.06901776045560837,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.05884825810790062
+        },
+        "biased_mean_50": {
+          "mse": 0.0061931428499519825,
+          "mae": 0.06505850702524185,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.05282168462872505
+        },
+        "optimistic_weighted": {
+          "mse": 0.006453447975218296,
+          "mae": 0.06874056905508041,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.058472707867622375
+        },
+        "robust_optimal": {
+          "mse": 0.006484277546405792,
+          "mae": 0.06898479163646698,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.05907583236694336
+        },
+        "adaptive_percentile": {
+          "mse": 0.008493113331496716,
+          "mae": 0.08647891134023666,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.08709841221570969
+        },
+        "trimmed_upper": {
+          "mse": 0.006873319391161203,
+          "mae": 0.07349759340286255,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.06625685095787048
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.007156812585890293,
+          "mae": 0.07599257677793503,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.06923537701368332
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.006931739393621683,
+          "mae": 0.07377392053604126,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.06665067374706268
+        },
+        "residual_correction_20": {
+          "mse": 0.009978868067264557,
+          "mae": 0.09457315504550934,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.09958305209875107
+        },
+        "residual_correction_30": {
+          "mse": 0.009978868067264557,
+          "mae": 0.09457315504550934,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.09958305209875107
+        },
+        "residual_correction_40": {
+          "mse": 0.009978868067264557,
+          "mae": 0.09457315504550934,
+          "outbreak_recall": 5.88235294117647,
+          "alert_sensitivity": 9.090909090909092,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.09958305209875107
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "valid_size": 35,
+      "test_size": 63,
+      "moment": {
+        "mse": 0.017733564600348473,
+        "mae": 0.09832131862640381,
+        "outbreak_recall": 66.66666666666666,
+        "alert_sensitivity": 17.94871794871795,
+        "peak_underestimate_rate": 100.0,
+        "rising_phase_mae": 0.15173187851905823
+      },
+      "chronos2": {
+        "mse": 0.01799781247973442,
+        "mae": 0.09722201526165009,
+        "outbreak_recall": 64.1025641025641,
+        "alert_sensitivity": 41.02564102564102,
+        "peak_underestimate_rate": 91.30434782608695,
+        "rising_phase_mae": 0.1406155228614807
+      },
+      "moirai": {
+        "mse": 0.046260252594947815,
+        "mae": 0.12308609485626221,
+        "outbreak_recall": 69.23076923076923,
+        "alert_sensitivity": 38.46153846153847,
+        "peak_underestimate_rate": 82.6086956521739,
+        "rising_phase_mae": 0.13097122311592102
+      },
+      "zeroshot": {
+        "beyond_max_20": {
+          "mse": 0.02001880295574665,
+          "mae": 0.10304346680641174,
+          "outbreak_recall": 84.61538461538461,
+          "alert_sensitivity": 64.1025641025641,
+          "peak_underestimate_rate": 78.26086956521739,
+          "rising_phase_mae": 0.10776577889919281
+        },
+        "max_plus_std": {
+          "mse": 0.0193033404648304,
+          "mae": 0.10086303949356079,
+          "outbreak_recall": 84.61538461538461,
+          "alert_sensitivity": 61.53846153846154,
+          "peak_underestimate_rate": 86.95652173913044,
+          "rising_phase_mae": 0.11754211783409119
+        },
+        "max_plus_std_100": {
+          "mse": 0.021046098321676254,
+          "mae": 0.1063663512468338,
+          "outbreak_recall": 87.17948717948718,
+          "alert_sensitivity": 66.66666666666666,
+          "peak_underestimate_rate": 69.56521739130434,
+          "rising_phase_mae": 0.09560807049274445
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.018744155764579773,
+          "mae": 0.10036482661962509,
+          "outbreak_recall": 62.82051282051282,
+          "alert_sensitivity": 38.46153846153847,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.15526901185512543
+        },
+        "percentile_75": {
+          "mse": 0.02065243013203144,
+          "mae": 0.1074807345867157,
+          "outbreak_recall": 52.56410256410257,
+          "alert_sensitivity": 17.94871794871795,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1857970803976059
+        },
+        "median_max_blend": {
+          "mse": 0.02005506493151188,
+          "mae": 0.10557644814252853,
+          "outbreak_recall": 56.41025641025641,
+          "alert_sensitivity": 23.076923076923077,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.17962908744812012
+        },
+        "upper_half_mean": {
+          "mse": 0.020382903516292572,
+          "mae": 0.10663923621177673,
+          "outbreak_recall": 53.84615384615385,
+          "alert_sensitivity": 17.94871794871795,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.18370580673217773
+        },
+        "biased_mean_50": {
+          "mse": 0.02009657584130764,
+          "mae": 0.10566084831953049,
+          "outbreak_recall": 57.692307692307686,
+          "alert_sensitivity": 17.94871794871795,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1793721616268158
+        },
+        "optimistic_weighted": {
+          "mse": 0.020367424935102463,
+          "mae": 0.10657119750976562,
+          "outbreak_recall": 55.12820512820513,
+          "alert_sensitivity": 17.94871794871795,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.18366055190563202
+        },
+        "robust_optimal": {
+          "mse": 0.020554976537823677,
+          "mae": 0.10715172439813614,
+          "outbreak_recall": 53.84615384615385,
+          "alert_sensitivity": 15.384615384615385,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.18532975018024445
+        },
+        "adaptive_percentile": {
+          "mse": 0.022804971784353256,
+          "mae": 0.11388634145259857,
+          "outbreak_recall": 47.43589743589743,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2044597864151001
+        },
+        "trimmed_upper": {
+          "mse": 0.02099662274122238,
+          "mae": 0.10867276787757874,
+          "outbreak_recall": 52.56410256410257,
+          "alert_sensitivity": 12.82051282051282,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1901203840970993
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.021175092086195946,
+          "mae": 0.10924174636602402,
+          "outbreak_recall": 52.56410256410257,
+          "alert_sensitivity": 17.94871794871795,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1915242075920105
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.021272577345371246,
+          "mae": 0.10942061990499496,
+          "outbreak_recall": 52.56410256410257,
+          "alert_sensitivity": 10.256410256410255,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.19234417378902435
+        },
+        "residual_correction_20": {
+          "mse": 0.025034179911017418,
+          "mae": 0.1207873746752739,
+          "outbreak_recall": 42.30769230769231,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.21890245378017426
+        },
+        "residual_correction_30": {
+          "mse": 0.025034179911017418,
+          "mae": 0.1207873746752739,
+          "outbreak_recall": 42.30769230769231,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.21890245378017426
+        },
+        "residual_correction_40": {
+          "mse": 0.025034179911017418,
+          "mae": 0.1207873746752739,
+          "outbreak_recall": 42.30769230769231,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.21890245378017426
+        }
+      },
+      "zeroshot_valid": {
+        "beyond_max_20": {
+          "mse": 0.006312178447842598,
+          "mae": 0.06519133597612381,
+          "outbreak_recall": 79.3103448275862,
+          "alert_sensitivity": 42.857142857142854,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.0979866087436676
+        },
+        "max_plus_std": {
+          "mse": 0.005968580022454262,
+          "mae": 0.06392234563827515,
+          "outbreak_recall": 68.96551724137932,
+          "alert_sensitivity": 35.714285714285715,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.10537721961736679
+        },
+        "max_plus_std_100": {
+          "mse": 0.0069867828860878944,
+          "mae": 0.06769508123397827,
+          "outbreak_recall": 79.3103448275862,
+          "alert_sensitivity": 50.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.0892794206738472
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.005352959968149662,
+          "mae": 0.060842324048280716,
+          "outbreak_recall": 41.37931034482759,
+          "alert_sensitivity": 7.142857142857142,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1355096697807312
+        },
+        "percentile_75": {
+          "mse": 0.005404692143201828,
+          "mae": 0.06136246398091316,
+          "outbreak_recall": 27.586206896551722,
+          "alert_sensitivity": 14.285714285714285,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.14140585064888
+        },
+        "median_max_blend": {
+          "mse": 0.005620730109512806,
+          "mae": 0.06252330541610718,
+          "outbreak_recall": 27.586206896551722,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.14383402466773987
+        },
+        "upper_half_mean": {
+          "mse": 0.005508857313543558,
+          "mae": 0.06179350987076759,
+          "outbreak_recall": 24.137931034482758,
+          "alert_sensitivity": 7.142857142857142,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.14313820004463196
+        },
+        "biased_mean_50": {
+          "mse": 0.005582381505519152,
+          "mae": 0.06241849064826965,
+          "outbreak_recall": 24.137931034482758,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1450006514787674
+        },
+        "optimistic_weighted": {
+          "mse": 0.0055170259438455105,
+          "mae": 0.06187348812818527,
+          "outbreak_recall": 24.137931034482758,
+          "alert_sensitivity": 7.142857142857142,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.14398135244846344
+        },
+        "robust_optimal": {
+          "mse": 0.005596667528152466,
+          "mae": 0.0624525249004364,
+          "outbreak_recall": 24.137931034482758,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.14592480659484863
+        },
+        "adaptive_percentile": {
+          "mse": 0.006159435957670212,
+          "mae": 0.06479650735855103,
+          "outbreak_recall": 17.24137931034483,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.15743567049503326
+        },
+        "trimmed_upper": {
+          "mse": 0.005641719326376915,
+          "mae": 0.062432240694761276,
+          "outbreak_recall": 20.689655172413794,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.14723628759384155
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.005613651592284441,
+          "mae": 0.06203547120094299,
+          "outbreak_recall": 20.689655172413794,
+          "alert_sensitivity": 7.142857142857142,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1472834050655365
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.005735451355576515,
+          "mae": 0.06307864934206009,
+          "outbreak_recall": 20.689655172413794,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.15077655017375946
+        },
+        "residual_correction_20": {
+          "mse": 0.006784937810152769,
+          "mae": 0.06774667650461197,
+          "outbreak_recall": 13.793103448275861,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.168526291847229
+        },
+        "residual_correction_30": {
+          "mse": 0.006784937810152769,
+          "mae": 0.06774667650461197,
+          "outbreak_recall": 13.793103448275861,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.168526291847229
+        },
+        "residual_correction_40": {
+          "mse": 0.006784937810152769,
+          "mae": 0.06774667650461197,
+          "outbreak_recall": 13.793103448275861,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.168526291847229
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "valid_size": 47,
+      "test_size": 63,
+      "moment": {
+        "mse": 0.03645562753081322,
+        "mae": 0.14304602146148682,
+        "outbreak_recall": 61.97183098591549,
+        "alert_sensitivity": 0.0,
+        "peak_underestimate_rate": 100.0,
+        "rising_phase_mae": 0.18102698028087616
+      },
+      "chronos2": {
+        "mse": 0.034038715064525604,
+        "mae": 0.13576245307922363,
+        "outbreak_recall": 80.28169014084507,
+        "alert_sensitivity": 2.857142857142857,
+        "peak_underestimate_rate": 100.0,
+        "rising_phase_mae": 0.15781734883785248
+      },
+      "moirai": {
+        "mse": 0.03872445598244667,
+        "mae": 0.15067528188228607,
+        "outbreak_recall": 67.6056338028169,
+        "alert_sensitivity": 20.0,
+        "peak_underestimate_rate": 95.83333333333334,
+        "rising_phase_mae": 0.17606011033058167
+      },
+      "zeroshot": {
+        "beyond_max_20": {
+          "mse": 0.048243921250104904,
+          "mae": 0.1583026647567749,
+          "outbreak_recall": 77.46478873239437,
+          "alert_sensitivity": 42.857142857142854,
+          "peak_underestimate_rate": 87.5,
+          "rising_phase_mae": 0.1387491673231125
+        },
+        "max_plus_std": {
+          "mse": 0.04688139259815216,
+          "mae": 0.15676654875278473,
+          "outbreak_recall": 77.46478873239437,
+          "alert_sensitivity": 34.285714285714285,
+          "peak_underestimate_rate": 87.5,
+          "rising_phase_mae": 0.15220504999160767
+        },
+        "max_plus_std_100": {
+          "mse": 0.05155722051858902,
+          "mae": 0.16395333409309387,
+          "outbreak_recall": 78.87323943661971,
+          "alert_sensitivity": 57.14285714285714,
+          "peak_underestimate_rate": 79.16666666666666,
+          "rising_phase_mae": 0.12734176218509674
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.04136757552623749,
+          "mae": 0.15115800499916077,
+          "outbreak_recall": 59.154929577464785,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.19540256261825562
+        },
+        "percentile_75": {
+          "mse": 0.0490904301404953,
+          "mae": 0.17224694788455963,
+          "outbreak_recall": 40.845070422535215,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2513202130794525
+        },
+        "median_max_blend": {
+          "mse": 0.0456974059343338,
+          "mae": 0.16414108872413635,
+          "outbreak_recall": 45.07042253521127,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.23263318836688995
+        },
+        "upper_half_mean": {
+          "mse": 0.04758415371179581,
+          "mae": 0.16893789172172546,
+          "outbreak_recall": 39.436619718309856,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.24475333094596863
+        },
+        "biased_mean_50": {
+          "mse": 0.04529242590069771,
+          "mae": 0.1630503237247467,
+          "outbreak_recall": 46.478873239436616,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.23157638311386108
+        },
+        "optimistic_weighted": {
+          "mse": 0.047087348997592926,
+          "mae": 0.16784268617630005,
+          "outbreak_recall": 39.436619718309856,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.24297447502613068
+        },
+        "robust_optimal": {
+          "mse": 0.0469447486102581,
+          "mae": 0.16754604876041412,
+          "outbreak_recall": 39.436619718309856,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.24313585460186005
+        },
+        "adaptive_percentile": {
+          "mse": 0.04587733373045921,
+          "mae": 0.16465777158737183,
+          "outbreak_recall": 52.112676056338024,
+          "alert_sensitivity": 14.285714285714285,
+          "peak_underestimate_rate": 95.83333333333334,
+          "rising_phase_mae": 0.22966495156288147
+        },
+        "trimmed_upper": {
+          "mse": 0.04829895868897438,
+          "mae": 0.1707860380411148,
+          "outbreak_recall": 38.028169014084504,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.25227463245391846
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.04900730028748512,
+          "mae": 0.17230835556983948,
+          "outbreak_recall": 36.61971830985916,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2560395300388336
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.047694433480501175,
+          "mae": 0.1696113646030426,
+          "outbreak_recall": 38.028169014084504,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.25208771228790283
+        },
+        "residual_correction_20": {
+          "mse": 0.05277720466256142,
+          "mae": 0.18195368349552155,
+          "outbreak_recall": 23.943661971830984,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.28476884961128235
+        },
+        "residual_correction_30": {
+          "mse": 0.05277720466256142,
+          "mae": 0.18195368349552155,
+          "outbreak_recall": 23.943661971830984,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.28476884961128235
+        },
+        "residual_correction_40": {
+          "mse": 0.05277720466256142,
+          "mae": 0.18195368349552155,
+          "outbreak_recall": 23.943661971830984,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.28476884961128235
+        }
+      },
+      "zeroshot_valid": {
+        "beyond_max_20": {
+          "mse": 0.023757435381412506,
+          "mae": 0.11124752461910248,
+          "outbreak_recall": 64.15094339622641,
+          "alert_sensitivity": 61.53846153846154,
+          "peak_underestimate_rate": 87.5,
+          "rising_phase_mae": 0.10465650260448456
+        },
+        "max_plus_std": {
+          "mse": 0.022887514904141426,
+          "mae": 0.1090518981218338,
+          "outbreak_recall": 62.264150943396224,
+          "alert_sensitivity": 50.0,
+          "peak_underestimate_rate": 87.5,
+          "rising_phase_mae": 0.11543762683868408
+        },
+        "max_plus_std_100": {
+          "mse": 0.02497122436761856,
+          "mae": 0.11467310041189194,
+          "outbreak_recall": 69.81132075471697,
+          "alert_sensitivity": 61.53846153846154,
+          "peak_underestimate_rate": 81.25,
+          "rising_phase_mae": 0.0917537733912468
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.022177262231707573,
+          "mae": 0.10892459750175476,
+          "outbreak_recall": 47.16981132075472,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1545749455690384
+        },
+        "percentile_75": {
+          "mse": 0.024856315925717354,
+          "mae": 0.11949661374092102,
+          "outbreak_recall": 33.9622641509434,
+          "alert_sensitivity": 3.8461538461538463,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1929795891046524
+        },
+        "median_max_blend": {
+          "mse": 0.02389146015048027,
+          "mae": 0.11624500155448914,
+          "outbreak_recall": 45.28301886792453,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.18395119905471802
+        },
+        "upper_half_mean": {
+          "mse": 0.024405520409345627,
+          "mae": 0.11796387284994125,
+          "outbreak_recall": 35.84905660377358,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.18954436480998993
+        },
+        "biased_mean_50": {
+          "mse": 0.02395929954946041,
+          "mae": 0.11640512198209763,
+          "outbreak_recall": 41.509433962264154,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.18356524407863617
+        },
+        "optimistic_weighted": {
+          "mse": 0.024373497813940048,
+          "mae": 0.11785201728343964,
+          "outbreak_recall": 37.735849056603776,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.18934321403503418
+        },
+        "robust_optimal": {
+          "mse": 0.02459372580051422,
+          "mae": 0.1185007095336914,
+          "outbreak_recall": 37.735849056603776,
+          "alert_sensitivity": 7.6923076923076925,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.19090351462364197
+        },
+        "adaptive_percentile": {
+          "mse": 0.027283502742648125,
+          "mae": 0.12613661587238312,
+          "outbreak_recall": 22.641509433962266,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.21105360984802246
+        },
+        "trimmed_upper": {
+          "mse": 0.025171536952257156,
+          "mae": 0.12041948735713959,
+          "outbreak_recall": 33.9622641509434,
+          "alert_sensitivity": 3.8461538461538463,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.1965034157037735
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.02544458769261837,
+          "mae": 0.12127196788787842,
+          "outbreak_recall": 30.18867924528302,
+          "alert_sensitivity": 3.8461538461538463,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.19836591184139252
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.025509634986519814,
+          "mae": 0.1212751567363739,
+          "outbreak_recall": 32.075471698113205,
+          "alert_sensitivity": 3.8461538461538463,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.19871948659420013
+        },
+        "residual_correction_20": {
+          "mse": 0.030186032876372337,
+          "mae": 0.13463665544986725,
+          "outbreak_recall": 11.320754716981133,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2275470644235611
+        },
+        "residual_correction_30": {
+          "mse": 0.030186032876372337,
+          "mae": 0.13463665544986725,
+          "outbreak_recall": 11.320754716981133,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2275470644235611
+        },
+        "residual_correction_40": {
+          "mse": 0.030186032876372337,
+          "mae": 0.13463665544986725,
+          "outbreak_recall": 11.320754716981133,
+          "alert_sensitivity": 0.0,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2275470644235611
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "valid_size": 60,
+      "test_size": 63,
+      "moment": {
+        "mse": 0.13297387957572937,
+        "mae": 0.24594348669052124,
+        "outbreak_recall": 0.0,
+        "alert_sensitivity": 0.0,
+        "peak_underestimate_rate": 100.0,
+        "rising_phase_mae": 0.27093955874443054
+      },
+      "chronos2": {
+        "mse": 0.131056547164917,
+        "mae": 0.22694827616214752,
+        "outbreak_recall": 12.5,
+        "alert_sensitivity": 0.0,
+        "peak_underestimate_rate": 100.0,
+        "rising_phase_mae": 0.21579475700855255
+      },
+      "moirai": {
+        "mse": 0.16225503385066986,
+        "mae": 0.2692313492298126,
+        "outbreak_recall": 17.5,
+        "alert_sensitivity": 6.666666666666667,
+        "peak_underestimate_rate": 100.0,
+        "rising_phase_mae": 0.279022753238678
+      },
+      "zeroshot": {
+        "beyond_max_20": {
+          "mse": 0.16472795605659485,
+          "mae": 0.2535245716571808,
+          "outbreak_recall": 52.5,
+          "alert_sensitivity": 33.33333333333333,
+          "peak_underestimate_rate": 90.9090909090909,
+          "rising_phase_mae": 0.2089737504720688
+        },
+        "max_plus_std": {
+          "mse": 0.16167674958705902,
+          "mae": 0.25060752034187317,
+          "outbreak_recall": 50.0,
+          "alert_sensitivity": 33.33333333333333,
+          "peak_underestimate_rate": 90.9090909090909,
+          "rising_phase_mae": 0.2222978174686432
+        },
+        "max_plus_std_100": {
+          "mse": 0.16931138932704926,
+          "mae": 0.258764386177063,
+          "outbreak_recall": 52.5,
+          "alert_sensitivity": 33.33333333333333,
+          "peak_underestimate_rate": 90.9090909090909,
+          "rising_phase_mae": 0.19437240064144135
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.14867836236953735,
+          "mae": 0.2404436320066452,
+          "outbreak_recall": 32.5,
+          "alert_sensitivity": 26.666666666666668,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.2806297838687897
+        },
+        "percentile_75": {
+          "mse": 0.1558762937784195,
+          "mae": 0.24949133396148682,
+          "outbreak_recall": 25.0,
+          "alert_sensitivity": 26.666666666666668,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.31204068660736084
+        },
+        "median_max_blend": {
+          "mse": 0.1526295393705368,
+          "mae": 0.24551357328891754,
+          "outbreak_recall": 27.500000000000004,
+          "alert_sensitivity": 26.666666666666668,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.302925169467926
+        },
+        "upper_half_mean": {
+          "mse": 0.15409064292907715,
+          "mae": 0.24769769608974457,
+          "outbreak_recall": 25.0,
+          "alert_sensitivity": 26.666666666666668,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.30954137444496155
+        },
+        "biased_mean_50": {
+          "mse": 0.15204277634620667,
+          "mae": 0.2451341599225998,
+          "outbreak_recall": 22.5,
+          "alert_sensitivity": 20.0,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.3024933338165283
+        },
+        "optimistic_weighted": {
+          "mse": 0.15357166528701782,
+          "mae": 0.24720537662506104,
+          "outbreak_recall": 25.0,
+          "alert_sensitivity": 26.666666666666668,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.3089994788169861
+        },
+        "robust_optimal": {
+          "mse": 0.15323267877101898,
+          "mae": 0.2470463365316391,
+          "outbreak_recall": 22.5,
+          "alert_sensitivity": 20.0,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.3106365203857422
+        },
+        "adaptive_percentile": {
+          "mse": 0.15500228106975555,
+          "mae": 0.2507111132144928,
+          "outbreak_recall": 22.5,
+          "alert_sensitivity": 20.0,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.32650092244148254
+        },
+        "trimmed_upper": {
+          "mse": 0.15379588305950165,
+          "mae": 0.24833561480045319,
+          "outbreak_recall": 25.0,
+          "alert_sensitivity": 26.666666666666668,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.3175930380821228
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.15472838282585144,
+          "mae": 0.24894890189170837,
+          "outbreak_recall": 25.0,
+          "alert_sensitivity": 26.666666666666668,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.31962960958480835
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.15281400084495544,
+          "mae": 0.24786196649074554,
+          "outbreak_recall": 22.5,
+          "alert_sensitivity": 20.0,
+          "peak_underestimate_rate": 95.45454545454545,
+          "rising_phase_mae": 0.31967902183532715
+        },
+        "residual_correction_20": {
+          "mse": 0.15361085534095764,
+          "mae": 0.2542129158973694,
+          "outbreak_recall": 22.5,
+          "alert_sensitivity": 6.666666666666667,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.35398781299591064
+        },
+        "residual_correction_30": {
+          "mse": 0.15361085534095764,
+          "mae": 0.2542129158973694,
+          "outbreak_recall": 22.5,
+          "alert_sensitivity": 6.666666666666667,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.35398781299591064
+        },
+        "residual_correction_40": {
+          "mse": 0.15361085534095764,
+          "mae": 0.2542129158973694,
+          "outbreak_recall": 22.5,
+          "alert_sensitivity": 6.666666666666667,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.35398781299591064
+        }
+      },
+      "zeroshot_valid": {
+        "beyond_max_20": {
+          "mse": 0.04945077747106552,
+          "mae": 0.15948298573493958,
+          "outbreak_recall": 76.47058823529412,
+          "alert_sensitivity": 37.142857142857146,
+          "peak_underestimate_rate": 90.47619047619048,
+          "rising_phase_mae": 0.13561268150806427
+        },
+        "max_plus_std": {
+          "mse": 0.04801565036177635,
+          "mae": 0.15794974565505981,
+          "outbreak_recall": 75.0,
+          "alert_sensitivity": 34.285714285714285,
+          "peak_underestimate_rate": 90.47619047619048,
+          "rising_phase_mae": 0.1493266075849533
+        },
+        "max_plus_std_100": {
+          "mse": 0.05298461765050888,
+          "mae": 0.16534635424613953,
+          "outbreak_recall": 77.94117647058823,
+          "alert_sensitivity": 45.714285714285715,
+          "peak_underestimate_rate": 80.95238095238095,
+          "rising_phase_mae": 0.1241116002202034
+        },
+        "variance_adaptive_blend": {
+          "mse": 0.04210365563631058,
+          "mae": 0.15203404426574707,
+          "outbreak_recall": 55.88235294117647,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.19382640719413757
+        },
+        "percentile_75": {
+          "mse": 0.04998411983251572,
+          "mae": 0.17399397492408752,
+          "outbreak_recall": 33.82352941176471,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.25055041909217834
+        },
+        "median_max_blend": {
+          "mse": 0.04641449823975563,
+          "mae": 0.16548903286457062,
+          "outbreak_recall": 41.17647058823529,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.23116905987262726
+        },
+        "upper_half_mean": {
+          "mse": 0.0484037809073925,
+          "mae": 0.17054273188114166,
+          "outbreak_recall": 36.76470588235294,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2437753826379776
+        },
+        "biased_mean_50": {
+          "mse": 0.04600948095321655,
+          "mae": 0.16439160704612732,
+          "outbreak_recall": 41.17647058823529,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.23016786575317383
+        },
+        "optimistic_weighted": {
+          "mse": 0.04788053780794144,
+          "mae": 0.1693960577249527,
+          "outbreak_recall": 36.76470588235294,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.24191522598266602
+        },
+        "robust_optimal": {
+          "mse": 0.04770354926586151,
+          "mae": 0.16902688145637512,
+          "outbreak_recall": 38.23529411764706,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.24200592935085297
+        },
+        "adaptive_percentile": {
+          "mse": 0.0466681569814682,
+          "mae": 0.16596423089504242,
+          "outbreak_recall": 51.470588235294116,
+          "alert_sensitivity": 11.428571428571429,
+          "peak_underestimate_rate": 95.23809523809523,
+          "rising_phase_mae": 0.22706234455108643
+        },
+        "trimmed_upper": {
+          "mse": 0.04908297583460808,
+          "mae": 0.17237932980060577,
+          "outbreak_recall": 33.82352941176471,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2513836920261383
+        },
+        "quantile_blend_60_80": {
+          "mse": 0.04984987527132034,
+          "mae": 0.1740085333585739,
+          "outbreak_recall": 30.88235294117647,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.25543007254600525
+        },
+        "shrinkage_upper_50": {
+          "mse": 0.04843350872397423,
+          "mae": 0.1711321473121643,
+          "outbreak_recall": 30.88235294117647,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.25115567445755005
+        },
+        "residual_correction_20": {
+          "mse": 0.053460877388715744,
+          "mae": 0.18355534970760345,
+          "outbreak_recall": 20.588235294117645,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2843971252441406
+        },
+        "residual_correction_30": {
+          "mse": 0.053460877388715744,
+          "mae": 0.18355534970760345,
+          "outbreak_recall": 20.588235294117645,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2843971252441406
+        },
+        "residual_correction_40": {
+          "mse": 0.053460877388715744,
+          "mae": 0.18355534970760345,
+          "outbreak_recall": 20.588235294117645,
+          "alert_sensitivity": 8.571428571428571,
+          "peak_underestimate_rate": 100.0,
+          "rising_phase_mae": 0.2843971252441406
+        }
+      }
+    }
+  ]
+}

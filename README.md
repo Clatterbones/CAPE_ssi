@@ -1,124 +1,28 @@
-# CAPE: Pre-training Epidemic Time Series Forecasters with Compartmental Prototypes
+This is a set of exploratory tweaks and wrappers on the original [repo](https://github.com/nuuuh/CAPE) of [CAPE](https://arxiv.org/abs/2502.03393). All credit for the base code to the authors. You can find the original readme in ORIG_README.md. Requirements remain the same. The goal of this exploration is a first-impression of how well the model performs on extensive Danish data (i.e. with richer demographic annotations and higher frequency). In particular, the model is finetuned and evaluated on Danish COVID-19 case counts. It was also subjected to a new batch of simulated finetuning for the model head where simulation variables are based on heuristic values that match the Danish context.
 
-[[Paper]](https://arxiv.org/abs/2502.03393)
+<u>Note that this exploration has been performed on, and is adjusted to, a Windows OS.</u> This should only concern a few script calls and text encoding options. Note that PyTorch needs to be explicitly installed with CUDA on Windows.
 
-A foundation model for epidemic time series forecasting that combines compartmental (SIR-family) dynamics with transformer-based token prediction. CAPE uses multi-mask ensemble inference over diverse compartmental structures to produce robust forecasts without parametric fine-tuning.
-
-## Setup
-
-**Requirements:** Python 3.10, CUDA-capable GPU
-
-```bash
-conda create -n cape python=3.10 -y
-conda activate cape
-pip install -r requirements.txt
-```
-
-**Checkpoints:** Download from [Google Drive](https://drive.google.com/drive/folders/1UiGo4go9sCCIcGCPITbfWvRojSSgaJk6?usp=sharing) and place the `checkpoints/` folder in the project root:
+## New files added to the file tree
 
 ```
-CAPE/
-├── checkpoints/
-│   └── pretraining/
-│       ├── next_token/checkpoint.pth            # Stage 1: next-token pretraining
-│       ├── next_token_pretrain_v5/checkpoint.pth # Stage 1 (full)
-│       └── second_stage_pretrain_v2/             # Stage 2 (used for evaluation)
-│           └── checkpoint.pth
-├── data/
-│   └── tycho_US.pt                              # Project Tycho US disease data
-├── src/                                         # Evaluation pipeline
-├── model/                                       # Model definitions
-└── ...
-```
-
-## Evaluation
-
-Run evaluation across diseases:
-
-```bash
-# Evaluate all modes (chronos2, moirai, moment, zeroshot) on default diseases
-bash src/run_online_comparison.sh
-
-# Evaluate a specific disease
-bash src/run_online_comparison.sh measle
-
-# Evaluate specific modes only
-bash src/run_online_comparison.sh measle --modes zeroshot
-
-# Evaluate on all in-domain or out-of-domain diseases
-bash src/run_online_comparison.sh --indomain
-bash src/run_online_comparison.sh --outdomain
-bash src/run_online_comparison.sh --all_diseases
-```
-
-Summarize results and generate radar plots:
-
-```bash
-python src/summarize_results.py --plot_radar
-```
-
-Results are saved to `src/results_online/`.
-
-### Diseases
-
-| In-domain (8) | Out-of-domain (9) |
-|---|---|
-| Pertussis, Varicella, Tuberculosis, Measles, TyphoidFever, Mumps, Diphtheria, ScarletFever | Smallpox, Influenza, Pneumonia, AcutePoliomyelitis, MeningococcalMeningitis, Gonorrhea, HepatitisA, HepatitisB, Rubella |
-
-### Metrics
-
-- **MSE / MAE** — Standard forecasting error
-- **Outbreak Recall** — Fraction of true outbreaks detected
-- **Alert Sensitivity** — Sensitivity of early warning alerts
-- **Peak Underestimate Rate** — How often peaks are underestimated
-- **Rising Phase MAE** — Error during epidemic growth phases
-
-## Pretraining
-
-To retrain CAPE from scratch:
-
-```bash
-# Stage 1: Next-token pretraining on synthetic compartmental data
-bash run_pretrain.sh
-
-# Stage 2: Second-stage pretraining on real epidemic data
-bash src/run_second_stage_pretrain.sh
-```
-
-## Project Structure
-
-```
-├── model/
-│   ├── CAPE_Compartmental.py  # Core CAPE model with compartmental dynamics
-│   ├── chronos.py             # Chronos & Moirai baseline wrappers
-│   └── Moment.py              # MOMENT baseline wrapper
+├── epirecipe/
+│   ├── user_catalog.json  # Custom simulation parameters
 ├── src/
-│   ├── run_online_comparison.sh  # Main evaluation script
-│   ├── strategy_online.py        # Rolling-fold evaluation pipeline
-│   ├── evaluate_utils.py         # Shared utilities (data loading, prediction collection)
-│   ├── ensemble_strategies.py    # 14 non-learnable ensemble strategies
-│   └── summarize_results.py      # Results aggregation & radar plots
-├── utils/
-│   ├── epidemic_metrics.py    # Epidemic-specific evaluation metrics
-│   └── metrics.py             # Standard forecasting metrics
-├── dataset/                   # Data loading & synthetic generation
-├── data/tycho_US.pt           # Project Tycho US disease surveillance data
-└── epirecipe/                 # EpiRecipe synthetic data generation toolkit
+│   ├── user_run_online_comparison.sh  # Evaluation script customized to match the paper values (diff. window splitting values) and to include COVID data
+│   ├── user_run_second_stage_pretrain  # Second stage pretraining with updated input directory paths
+│   └── additions/
+│       ├── covid_data_processing.ipynb  # Exploratory notebook with inspection and processing of COVID data so it matches the TYCHO schema
+│       └── user_data_inspector.ipynb  #  Exploration of the data formatting in the original project
+├── user_data/  # Data .pt files formatted as the original project TYCHO file, but using various mutations on the COVID data (see src/covid_data_preprocessing.ipynb and src/user_data_inspector.ipynb)
+├── user_next_token_pretraining_wrapper.py  # Set of dicts with tweaked and default pretraining command line arguments and a very primitive writer to CLI format
+├── user_next_token_pretraining.py  # A copy of next_token_pretraining.py that, instead of training from scratch, loads the pretrained model and proceeds with simulated data in finetuning mode
+└── user_run_pretrain.ps1  # A tiny PowerShell script for storing the variables given in user_next_token_pretraining_wrapper.py and passing them to user_next_token_pretraining.py
 ```
 
-## Citation
 
-If you find this work useful, please cite our paper:
+## Partial list of other tweaks
 
-```bibtex
-@misc{liu2025pretrainingepidemictimeseries,
-      title={Pre-training Epidemic Time Series Forecasters with Compartmental Prototypes},
-      author={Zewen Liu and Juntong Ni and Bohan Wang and Max S. Y. Lau and Wei Jin},
-      year={2025},
-      eprint={2502.03393},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2502.03393},
-}
-```
-
+- `run_online_comparison_user.sh` contains custom data paths. I've also changed the default values for `num_folds` and `base_train_rate`.
+- In `strategy_online.py`, I've changed the validation window (`valid_start`) to match the 20% reported in the paper rather than the default.
+- A custom CATALOG_PATH has been added to `pipeline.py`, and custom mixing matrices are added to `pipeline.generate_mixing_matrix`.
+- `web_server.py` and `web_interface_enhanced.html` have been fixed to properly display sliding values and expanded to allow more extreme variables and my custom mixing matrices.

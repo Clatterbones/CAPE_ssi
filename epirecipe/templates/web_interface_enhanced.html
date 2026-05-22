@@ -419,6 +419,8 @@
                             <option value="assortative" selected>Assortative (prefer own group)</option>
                             <option value="hierarchical">Hierarchical (age-like structure)</option>
                             <option value="spatial">Spatial (geographic structure)</option>
+                            <option value="danish_age_5groups">Danish Age Groups (5 groups)</option>
+                            <option value="danish_transport_2groups">Danish Transport (2 groups)</option>
                         </select>
                     </div>
 
@@ -484,12 +486,12 @@
                     </div>
 
                     <div class="control-group">
-                        <label>Infectious Period (days): <span class="range-value" id="infectious_val">7</span></label>
+                        <label>Infectious Period (days): <span class="range-value" id="infectious_period_val">7</span></label>
                         <input type="range" id="infectious_period" min="1" max="21" step="1" value="7">
                     </div>
 
                     <div class="control-group">
-                        <label>Latent Period (days): <span class="range-value" id="latent_val">5</span></label>
+                        <label>Latent Period (days): <span class="range-value" id="latent_period_val">5</span></label>
                         <input type="range" id="latent_period" min="1" max="14" step="1" value="5">
                     </div>
                 </div>
@@ -522,7 +524,7 @@
                     </div>
 
                     <div class="control-group">
-                        <label>Noise Level: <span class="range-value" id="noise_val">0.02</span></label>
+                        <label>Noise Level: <span class="range-value" id="noise_level_val">0.02</span></label>
                         <input type="range" id="noise_level" min="0" max="0.1" step="0.01" value="0.02">
                     </div>
                 </div>
@@ -848,7 +850,7 @@
                     </div>
                     <div class="mini-control">
                         <label>Contact Rate:</label>
-                        <input type="range" id="group${i}_contact" value="1.0" min="0.3" max="2.0" step="0.1">
+                        <input type="range" id="group${i}_contact" value="1.0" min="0.3" max="6.0" step="0.1">
                         <span class="mini-value" id="group${i}_contact_val">1.0x</span>
                     </div>
                     <div class="mini-control">
